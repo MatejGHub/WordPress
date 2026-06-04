@@ -165,6 +165,58 @@ namespace WordPressdotorg\MU_Plugins\Site_Branding {
 		return $url ?: 'https://s.w.org/images/wmark.png';
 	}
 	add_filter( 'get_site_icon_url', __NAMESPACE__ . '\get_site_icon_url', 10, 2 );
+
+	/**
+	 * Whether the current site is the main english wordpress.org site.
+	 *
+	 * @return bool
+	 */
+	function is_wordpress_org_site() {
+		$blog_details = get_blog_details();
+
+		return $blog_details && 'wordpress.org' === $blog_details->domain;
+	}
+
+	/**
+	 * Use Media Library alt text when a core/image block has no alt (see meta.trac #8125).
+	 *
+	 * Set alt on attachments (Media Library) or Image blocks in the editor; no per-file code map.
+	 *
+	 * @param array $parsed_block Parsed block data.
+	 * @return array
+	 */
+	function core_image_use_attachment_alt( $parsed_block ) {
+		if ( ! is_wordpress_org_site() || 'core/image' !== ( $parsed_block['blockName'] ?? '' ) ) {
+			return $parsed_block;
+		}
+
+		if ( ! empty( $parsed_block['attrs']['isDecorative'] ) ) {
+			return $parsed_block;
+		}
+
+		if ( ! empty( $parsed_block['attrs']['alt'] ) ) {
+			return $parsed_block;
+		}
+
+		$attachment_id = (int) ( $parsed_block['attrs']['id'] ?? 0 );
+		if ( ! $attachment_id && ! empty( $parsed_block['attrs']['url'] ) ) {
+			$attachment_id = (int) attachment_url_to_postid( $parsed_block['attrs']['url'] );
+		}
+
+		if ( ! $attachment_id ) {
+			return $parsed_block;
+		}
+
+		$alt = get_post_meta( $attachment_id, '_wp_attachment_image_alt', true );
+		if ( ! is_string( $alt ) || '' === $alt ) {
+			return $parsed_block;
+		}
+
+		$parsed_block['attrs']['alt'] = $alt;
+
+		return $parsed_block;
+	}
+	add_filter( 'render_block_data', __NAMESPACE__ . '\core_image_use_attachment_alt', 10, 1 );
 }
 
 namespace WordPressdotorg {

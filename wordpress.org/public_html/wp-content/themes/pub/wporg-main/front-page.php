@@ -36,7 +36,7 @@ $banner_blocks = '<!-- wp:wporg/link-wrapper {"align":"full","style":{"elements"
 
 <!-- wp:group {"style":{"typography":{"lineHeight":"1"},"spacing":{"padding":{"top":"3px","bottom":"3px","left":"4px","right":"4px"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:3px;padding-right:4px;padding-bottom:3px;padding-left:4px;line-height:1"><!-- wp:image {"id":40598,"width":"24px","height":"24px","scale":"cover","sizeSlug":"full","linkDestination":"none","style":{"layout":{"selfStretch":"fixed","flexSize":"24px"}}} -->
-<figure class="wp-block-image size-full is-resized"><img src="https://wordpress.org/files/2024/06/chevron-right-small.png" alt="" class="wp-image-40598" style="object-fit:cover;width:24px;height:24px"/></figure>
+<figure class="wp-block-image size-full is-resized"><img src="https://wordpress.org/files/2024/06/chevron-right-small.png" alt="" role="presentation" class="wp-image-40598" style="object-fit:cover;width:24px;height:24px"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></a>
@@ -98,8 +98,8 @@ get_header( 'wporg' );
 			<section class="intro">
 				<p class="subheading"><?php _e( 'Beautiful designs, powerful features, and the freedom to build anything you want. WordPress is both free and priceless at the same time.', 'wporg' ); ?></p>
 				<div class="screenshots">
-					<img src="https://s.w.org/images/home/screen-themes.png?4" class="dashboard" />
-					<img src="https://s.w.org/images/home/mobile-themes.png?4" class="dashboard-mobile" />
+					<img src="https://s.w.org/images/home/screen-themes.png?4" class="dashboard" alt="<?php esc_attr_e( 'Screenshot of the WordPress dashboard showing theme customization.', 'wporg' ); ?>" />
+					<img src="https://s.w.org/images/home/mobile-themes.png?4" class="dashboard-mobile" alt="<?php esc_attr_e( 'Screenshot of WordPress theme previews on a mobile device.', 'wporg' ); ?>" />
 				</div>
 			</section>
 
@@ -141,7 +141,7 @@ get_header( 'wporg' );
 						<?php _e( 'High<br />Performance', 'wporg' ); ?>
 					</li>
 					<li>
-						<a href="https://wordpress.org/mobile/"><img src="https://s.w.org/images/home/icon-run-blue.svg" />
+						<a href="https://wordpress.org/mobile/"><img src="https://s.w.org/images/home/icon-run-blue.svg" alt="" role="presentation" />
 							<?php _e( 'Manage<br />on the Go', 'wporg' ); ?></a>
 					</li>
 					<li>
